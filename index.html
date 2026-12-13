@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>বর্ণিক অ্যাপস</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#1f2933;--mute:#5f6b7a;--line:#e3e8ee;--chip:#f1f5f9;--accent:#1b78b5;--accent-ink:#fff;--navy:#0b3b5e;--teal:#14d1c1;--bar:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1722;--ink:#e8eef4;--mute:#97a6b5;--line:#1f3345;--chip:#13283a;--accent:#14d1c1;--accent-ink:#04222a;--bar:#0b1722}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hind Siliguri",system-ui,sans-serif;line-height:1.5}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.wrap{max-width:820px;margin:0 auto}
+button{font:inherit;color:inherit}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:5;background:var(--bar);border-bottom:1px solid var(--line)}
+.row1{display:flex;align-items:center;gap:10px;padding:10px 14px}
+.logo{width:36px;height:36px;flex:none;display:block}
+.pill{flex:1;min-width:0;display:flex;align-items:center;gap:8px;background:var(--chip);border-radius:999px;padding:0 6px 0 14px}
+.pill svg{width:18px;height:18px;flex:none;color:var(--mute)}
+.pill input{flex:1;min-width:0;border:0;background:transparent;font:inherit;color:var(--ink);padding:10px 0}
+.pill input:focus-visible{outline:none}
+.pill:focus-within{outline:2px solid var(--accent)}
+.clear{display:none;border:0;background:transparent;cursor:pointer;width:30px;height:30px;border-radius:50%;color:var(--mute)}
+.clear.on{display:block}
+.back{display:none;border:0;background:transparent;font-size:1.4rem;cursor:pointer;width:36px;height:36px;border-radius:50%}
+.tabs{display:flex;gap:4px;overflow-x:auto;padding:0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:0;background:transparent;padding:10px 12px;color:var(--mute);cursor:pointer;border-bottom:3px solid transparent;font-weight:500}
+.tab[aria-selected=true]{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
+body.detail .tabs,body.detail .pill,body.detail .logo{display:none}
+body.detail .back{display:block}
+body.detail .row1{padding:6px 10px}
+
+/* sections */
+main{padding:0 0 40px}
+.sec{padding:18px 14px 0}
+.sec h2{margin:0 0 10px;font-size:1.15rem;font-weight:700}
+.hscroll{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 14px 6px;margin:0 -14px;scrollbar-width:none}
+.hscroll::-webkit-scrollbar{display:none}
+.hscroll>*{scroll-snap-align:start;flex:none}
+.sec .hscroll{padding-left:14px}
+
+.banner{width:min(300px,82vw);border-radius:18px;padding:16px;color:#fff;cursor:pointer;display:flex;flex-direction:column;gap:10px;min-height:150px;border:0;text-align:left;position:relative;overflow:hidden}
+.banner .ic{width:56px;height:56px;border-radius:14px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:28px;overflow:hidden}
+.banner .ic img{width:100%;height:100%;object-fit:cover}
+.banner b{font-size:1.15rem;line-height:1.3}
+.banner span{opacity:.9;font-size:.9rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+.tile{width:104px;cursor:pointer;border:0;background:transparent;text-align:left;padding:0}
+.tile .ic{width:104px;height:104px;border-radius:22px;display:grid;place-items:center;font-size:44px;overflow:hidden}
+.tile .ic img,.li .ic img,.hd .ic img{width:100%;height:100%;object-fit:cover}
+.tile b{display:block;margin-top:6px;font-size:.9rem;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tile small{color:var(--mute);font-size:.78rem}
+
+.li{display:flex;gap:14px;align-items:center;padding:10px 14px;cursor:pointer;border-radius:14px}
+.li:hover{background:var(--chip)}
+.li .ic{width:60px;height:60px;border-radius:15px;flex:none;display:grid;place-items:center;font-size:30px;overflow:hidden}
+.li .tx{flex:1;min-width:0}
+.li b{display:block;font-weight:600;line-height:1.3}
+.li small{color:var(--mute);font-size:.82rem}
+.li .go{border:1px solid var(--line);background:transparent;color:var(--accent);font-weight:600;border-radius:999px;padding:5px 14px;font-size:.88rem;cursor:pointer;flex:none;text-decoration:none}
+.new{display:inline-block;background:var(--teal);color:#04222a;font-size:.68rem;font-weight:700;padding:0 7px;border-radius:999px;margin-left:6px;vertical-align:middle}
+.msg{color:var(--mute);padding:14px;font-size:.92rem}
+.group{padding:16px 14px 4px;font-weight:700}
+.empty{text-align:center;color:var(--mute);padding:40px 20px 10px}
+.empty b{display:block;color:var(--ink);font-size:1.1rem}
+
+/* detail */
+.hd{display:flex;gap:16px;padding:16px 14px 6px;align-items:flex-start}
+.hd .ic{width:92px;height:92px;border-radius:22px;flex:none;display:grid;place-items:center;font-size:46px;overflow:hidden}
+.hd h1{margin:0;font-size:1.5rem;line-height:1.25}
+.hd .by{color:var(--accent);font-weight:600;font-size:.95rem}
+.hd .cat{color:var(--mute);font-size:.88rem}
+.stats{display:flex;margin:16px 14px 6px;overflow-x:auto;scrollbar-width:none}
+.stats div{flex:1;min-width:84px;text-align:center;padding:2px 10px;border-left:1px solid var(--line)}
+.stats div:first-child{border-left:0}
+.stats b{display:block;font-size:.98rem}
+.stats small{color:var(--mute);font-size:.78rem}
+.cta{display:flex;gap:10px;padding:12px 14px}
+.install{flex:1;border:0;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:1.02rem;padding:12px;cursor:pointer;text-align:center;text-decoration:none}
+.install.alt{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.install[aria-disabled=true]{background:var(--chip);color:var(--mute);pointer-events:none}
+.shots{display:flex;gap:10px;overflow-x:auto;padding:4px 14px 8px;scrollbar-width:none}
+.shots img{height:260px;border-radius:14px;border:1px solid var(--line);flex:none}
+.about p{margin:0;color:var(--mute)}
+.about ul{margin:8px 0 0;padding-left:20px;color:var(--mute)}
+.note{margin:10px 14px 0;padding:10px 12px;background:var(--chip);border-radius:12px;color:var(--mute);font-size:.85rem}
+footer{padding:26px 14px;color:var(--mute);font-size:.82rem;text-align:center}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+@media (min-width:700px){.wrap{border-left:1px solid var(--line);border-right:1px solid var(--line);min-height:100vh}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="row1">
+      <button class="back" id="back" aria-label="ফিরে যান">←</button>
+      <svg class="logo" viewBox="0 0 200 200" role="img" aria-label="বর্ণিক অ্যাপস"><defs><linearGradient id="gx" x1=".85" y1=".15" x2=".15" y2=".85"><stop offset="0" stop-color="#0b3b5e"/><stop offset="1" stop-color="#1b78b5"/></linearGradient></defs><rect width="200" height="200" rx="44" fill="url(#gx)"/><path d="M62 46H106C128 46 142 58 142 76C142 88 135 96 125 100C138 104 146 114 146 128C146 148 130 158 108 158H62ZM86 64V90H103C112 90 118 86 118 77C118 68 112 64 103 64ZM86 108V140H106C116 140 122 135 122 124C122 113 116 108 106 108Z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round" fill-rule="evenodd"/><circle cx="150" cy="50" r="12" fill="#14d1c1"/></svg>
+      <label class="pill" role="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="বর্ণিক অ্যাপসে খুঁজুন" aria-label="অ্যাপ খুঁজুন" autocomplete="off">
+        <button class="clear" id="clear" aria-label="মুছুন">✕</button>
+      </label>
+    </div>
+    <nav class="tabs" id="tabs" role="tablist" aria-label="ক্যাটাগরি"></nav>
+  </header>
+  <main id="out"></main>
+  <footer>© বর্ণিক অ্যাপস</footer>
+</div>
+<div id="toast" class="toast" role="status"></div>
+
+<script>
+/* ===== নতুন অ্যাপ যোগ করতে এই তালিকায় একটি { ... } ব্লক যোগ করুন =====
+   slug: ইংরেজি ছোট নাম (লিংকে ব্যবহার হয়), tags: সার্চে সাহায্য করে (বাংলা + ইংরেজি দুটোই দিন)
+   icon: ইমোজি অথবা ছবির লিংক | apk / web: ডাউনলোড ও ওয়েব লিংক (না থাকলে "")
+   date: যোগ করার তারিখ (YYYY-MM-DD) | featured: true দিলে উপরের বড় ব্যানারে আসে
+   rating (যেমন 4.5), downloads (যেমন "১০০+"), features, shots: ঐচ্ছিক */
+const APPS = [
+  {
+    slug: "bornic-bijoy-pro",
+    name: "বর্ণিক বিজয় প্রো",
+    icon: "⌨️",
+    category: "শিক্ষা",
+    desc: "বিজয় কিবোর্ডে বাংলা টাইপিং শেখা ও অনুশীলনের অ্যাপ।",
+    long: "বিজয় লেআউটে দ্রুত ও নির্ভুল বাংলা টাইপ শেখার জন্য বানানো। ধাপে ধাপে অনুশীলন করে গতি বাড়ান।",
+    features: ["বিজয় লেআউটে অনুশীলন", "টাইপিং গতি ও ভুলের হিসাব", "ধাপে ধাপে পাঠ"],
+    tags: ["টাইপিং", "typing", "bijoy", "বিজয়", "কিবোর্ড", "keyboard", "বাংলা", "bangla", "শেখা", "learn", "practice"],
+    version: "1.0", size: "২ MB", date: "2026-12-01", featured: true,
+    apk: "", web: "", shots: []
+  },
+  {
+    slug: "sample-app",
+    name: "নমুনা অ্যাপ",
+    icon: "📱",
+    category: "টুলস",
+    desc: "এটি একটি নমুনা। মুছে দিয়ে আপনার নিজের অ্যাপের তথ্য বসান।",
+    long: "এই অ্যাপটি শুধু দেখানোর জন্য। আপনার অ্যাপের বিস্তারিত বিবরণ এখানে লিখবেন।",
+    features: [],
+    tags: ["নমুনা", "sample", "demo", "টুল", "tool", "ক্যালকুলেটর", "calculator"],
+    version: "1.0", size: "৫ MB", date: "2026-11-01",
+    apk: "#", web: "", shots: []
+  }
+];
+
+/* ---------- search engine (typo friendly) ---------- */
+const norm = s => String(s||"").normalize("NFC").toLowerCase()
+  .replace(/\u09AF\u09BC/g,"\u09DF").replace(/[\u200c\u200d]/g,"")
+  .replace(/[^\p{L}\p{N}\p{M}\s]/gu," ").replace(/\s+/g," ").trim();
+const toks = s => norm(s).split(" ").filter(Boolean);
+const grams = w => { if(w.length<3) return [w]; const g=[]; for(let i=0;i<w.length-1;i++) g.push(w.slice(i,i+2)); return g; };
+function dice(a,b){ const A=grams(a),B=grams(b); if(!A.length||!B.length) return 0;
+  const m=new Map(); A.forEach(x=>m.set(x,(m.get(x)||0)+1)); let hit=0;
+  B.forEach(x=>{ if(m.get(x)>0){hit++; m.set(x,m.get(x)-1);} }); return 2*hit/(A.length+B.length); }
+function lev(a,b){ const d=Array.from({length:a.length+1},(_,i)=>[i]); for(let j=1;j<=b.length;j++) d[0][j]=j;
+  for(let i=1;i<=a.length;i++) for(let j=1;j<=b.length;j++)
+    d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+  return d[a.length][b.length]; }
+function wordSim(q,w){
+  if(q===w) return 1;
+  if(q.length>=2 && w.startsWith(q)) return .95;
+  if(q.length>=2 && w.includes(q)) return .85;
+  if(w.length>=3 && q.includes(w)) return .6;
+  if(q.length<3) return 0;
+  const s=Math.max(dice(q,w), 1-lev(q,w)/Math.max(q.length,w.length))*.9;
+  return s>=.5 ? s : 0;
+}
+const FIELDS=[["name",3],["tags",2.5],["category",1.5],["desc",1],["long",.8]];
+function prep(a){ a._f=FIELDS.map(([k,w])=>({w,words:toks(Array.isArray(a[k])?a[k].join(" "):a[k]),full:norm(Array.isArray(a[k])?a[k].join(" "):a[k]).replace(/ /g,"")})); }
+function score(a,qt,qfull){
+  let total=0,exact=true,matched=0;
+  for(const q of qt){
+    let best=0,bestExact=0;
+    for(const f of a._f) for(const w of f.words){ const s=wordSim(q,w); if(s*f.w>best) best=s*f.w; if(s>=.85) bestExact=1; }
+    if(best>0) matched++;
+    if(!bestExact) exact=false;
+    total+=best/3;
+  }
+  let s=total/qt.length;
+  const nf=a._f[0];
+  if(qfull.length>=3){ const d=Math.max(dice(qfull,nf.full)*.9, nf.full.includes(qfull)?.95:0); if(d>s){ s=d; if(d>=.95) exact=true; } }
+  if(matched<Math.ceil(qt.length/2)) s=0;
+  return {s,exact};
+}
+function search(list,query){
+  const qt=toks(query); if(!qt.length) return null;
+  const qfull=qt.join("");
+  const res=[]; list.forEach(a=>{ const r=score(a,qt,qfull); if(r.s>=.18) res.push({a,...r}); });
+  res.sort((x,y)=>(y.exact-x.exact)||(y.s-x.s));
+  return res;
+}
+
+/* ---------- Play Store style UI ---------- */
+APPS.forEach(prep);
+const $=id=>document.getElementById(id);
+const out=$("out"),tabsEl=$("tabs"),q=$("q");
+let cat="সব";
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const isImg=i=>/[\/.]/.test(i||"");
+const hue=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))%360;return h};
+const grad=a=>{const h=hue(a.slug);return `linear-gradient(135deg,hsl(${h} 65% 38%),hsl(${(h+40)%360} 70% 52%))`};
+const ic=(a,cls)=>`<div class="${cls||"ic"}" style="${isImg(a.icon)?"":"background:"+grad(a)}">${isImg(a.icon)?`<img src="${esc(a.icon)}" alt="">`:esc(a.icon||"📦")}</div>`;
+const isNew=a=>a.date&&(Date.now()-new Date(a.date))/864e5<=30;
+const byNew=(x,y)=>String(y.date||"").localeCompare(String(x.date||""));
+const find=s=>APPS.find(a=>a.slug===s);
+
+function drawTabs(){
+  const cats=["সব",...new Set(APPS.map(a=>a.category).filter(Boolean))];
+  tabsEl.innerHTML=cats.map(c=>`<button class="tab" role="tab" aria-selected="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+}
+function btnFor(a){
+  if(a.apk) return `<a class="go" href="${esc(a.apk)}" download data-stop>ইনস্টল</a>`;
+  if(a.web) return `<a class="go" href="${esc(a.web)}" target="_blank" rel="noopener" data-stop>খুলুন</a>`;
+  return "";
+}
+const row=a=>`<div class="li" role="link" tabindex="0" data-slug="${esc(a.slug)}">${ic(a)}
+  <div class="tx"><b>${esc(a.name)}${isNew(a)?'<span class="new">নতুন</span>':""}</b><small>${esc(a.category)} · ${esc(a.size)}${a.rating?` · ★ ${esc(a.rating)}`:""}</small></div>${btnFor(a)}</div>`;
+const tile=a=>`<button class="tile" data-slug="${esc(a.slug)}">${ic(a)}<b>${esc(a.name)}</b><small>${esc(a.category)}${a.rating?` · ★ ${esc(a.rating)}`:""}</small></button>`;
+const banner=a=>`<button class="banner" data-slug="${esc(a.slug)}" style="background:${grad(a)}">${ic(a)}<b>${esc(a.name)}</b><span>${esc(a.desc)}</span></button>`;
+
+function home(){
+  const list=APPS.filter(a=>cat==="সব"||a.category===cat);
+  if(!list.length) return '<div class="empty"><b>এখানে এখনো কোনো অ্যাপ নেই</b></div>';
+  let h="";
+  if(cat==="সব"){
+    const feat=APPS.filter(a=>a.featured); const fl=(feat.length?feat:[...APPS].sort(byNew).slice(0,3));
+    h+=`<div class="sec"><h2>আপনার জন্য বাছাই</h2><div class="hscroll">${fl.map(banner).join("")}</div></div>`;
+    h+=`<div class="sec"><h2>নতুন ও সাম্প্রতিক</h2><div class="hscroll">${[...APPS].sort(byNew).map(tile).join("")}</div></div>`;
+  }
+  h+=`<div class="sec" style="padding-bottom:0"><h2>${cat==="সব"?"সব অ্যাপ":esc(cat)}</h2></div>`+[...list].sort(byNew).map(row).join("");
+  return h;
+}
+function results(){
+  const base=APPS.filter(a=>cat==="সব"||a.category===cat);
+  const res=search(base,q.value);
+  const ex=res.filter(r=>r.exact),sim=res.filter(r=>!r.exact);
+  if(!res.length) return `<div class="empty"><b>“${esc(q.value)}” নামে কিছু পাওয়া যায়নি</b>অন্য শব্দ লিখে দেখুন।</div><div class="group">সব অ্যাপ</div>${base.map(row).join("")}`;
+  return (ex.length?ex.map(r=>row(r.a)).join(""):"")+
+    (sim.length?`<div class="group">${ex.length?"এগুলোও কাজে লাগতে পারে":"হুবহু মেলেনি, কাছাকাছি অ্যাপ"}</div>${sim.map(r=>row(r.a)).join("")}`:"");
+}
+function similarTo(a){
+  const r=search(APPS.filter(x=>x.slug!==a.slug),[a.category,...(a.tags||[])].join(" "))||[];
+  const same=APPS.filter(x=>x.slug!==a.slug&&x.category===a.category);
+  const ids=new Set(); const outL=[];
+  [...same,...r.map(x=>x.a)].forEach(x=>{if(!ids.has(x.slug)){ids.add(x.slug);outL.push(x)}});
+  return outL.slice(0,8);
+}
+function detail(a){
+  const stats=[];
+  if(a.rating) stats.push(`<div><b>★ ${esc(a.rating)}</b><small>রেটিং</small></div>`);
+  if(a.downloads) stats.push(`<div><b>${esc(a.downloads)}</b><small>ডাউনলোড</small></div>`);
+  stats.push(`<div><b>${esc(a.size)}</b><small>সাইজ</small></div>`,`<div><b>v${esc(a.version)}</b><small>ভার্সন</small></div>`);
+  if(a.date) stats.push(`<div><b>${esc(a.date)}</b><small>যোগ হয়েছে</small></div>`);
+  const cta=(a.apk?`<a class="install" href="${esc(a.apk)}" download>ইনস্টল</a>`:"")+
+    (a.web?`<a class="install ${a.apk?"alt":""}" href="${esc(a.web)}" target="_blank" rel="noopener">ওয়েবে খুলুন</a>`:"")||`<span class="install" aria-disabled="true">শীঘ্রই আসছে</span>`;
+  const sim=similarTo(a);
+  return `<div class="hd">${ic(a)}<div><h1>${esc(a.name)}</h1><div class="by">বর্ণিক অ্যাপস</div><div class="cat">${esc(a.category)}</div></div></div>
+  <div class="stats">${stats.join("")}</div>
+  <div class="cta">${cta}<button class="install alt" id="share" style="flex:none;padding:12px 16px" aria-label="শেয়ার">শেয়ার</button></div>
+  ${a.apk?'<div class="note">APK ইনস্টলের সময় ফোনের সেটিংসে “অজানা উৎস থেকে ইনস্টল” অনুমতি দিতে হতে পারে।</div>':""}
+  ${a.shots&&a.shots.length?`<div class="sec"><div class="shots" style="padding:0">${a.shots.map(s=>`<img src="${esc(s)}" alt="স্ক্রিনশট" loading="lazy">`).join("")}</div></div>`:""}
+  <div class="sec about"><h2>এই অ্যাপ সম্পর্কে</h2><p>${esc(a.long||a.desc)}</p>${a.features&&a.features.length?`<ul>${a.features.map(f=>`<li>${esc(f)}</li>`).join("")}</ul>`:""}</div>
+  ${sim.length?`<div class="sec"><h2>অনুরূপ অ্যাপ</h2><div class="hscroll">${sim.map(tile).join("")}</div></div>`:""}`;
+}
+
+function route(){
+  const slug=decodeURIComponent(location.hash.slice(1)); const a=slug&&find(slug);
+  document.body.classList.toggle("detail",!!a);
+  document.title=a?`${a.name} · বর্ণিক অ্যাপস`:"বর্ণিক অ্যাপস";
+  if(a){ out.innerHTML=detail(a); window.scrollTo(0,0);
+    $("share").onclick=async()=>{const url=location.href; try{ if(navigator.share) await navigator.share({title:a.name,url}); else {await navigator.clipboard.writeText(url); toast("লিংক কপি হয়েছে");} }catch(e){}}; return; }
+  render();
+}
+function render(){
+  $("clear").classList.toggle("on",!!q.value);
+  out.innerHTML=toks(q.value).length?results():home();
+}
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),1800);}
+function open_(slug){ location.hash=slug; }
+
+out.addEventListener("click",e=>{ if(e.target.closest("[data-stop]")) return; const c=e.target.closest("[data-slug]"); if(c) open_(c.dataset.slug); });
+out.addEventListener("keydown",e=>{ if(e.key==="Enter"&&e.target.dataset&&e.target.dataset.slug) open_(e.target.dataset.slug); });
+tabsEl.addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;cat=b.dataset.c;drawTabs();render();});
+q.addEventListener("input",render);
+$("clear").addEventListener("click",()=>{q.value="";render();q.focus();});
+$("back").addEventListener("click",()=>{ if(history.length>1&&document.referrer.startsWith(location.origin)) history.back(); else location.hash=""; history.replaceState(null,"",location.pathname+location.search); route(); });
+window.addEventListener("hashchange",route);
+document.addEventListener("keydown",e=>{ if(e.key==="/"&&document.activeElement!==q){e.preventDefault();q.focus();} });
+drawTabs();route();
+</script>
+</body>
+</html>
